@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>9Scoot — Open Source Ninebot X3 Debug App</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: #0d1117;
+      color: #e6edf3;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 3rem 1.25rem;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 900px;
+      display: grid;
+      grid-template-columns: 1fr 350px;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    @media (max-width: 800px) {
+      .container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background-color: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 12px;
+      padding: 2rem;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #d29922;
+      background-color: rgba(210, 153, 34, 0.15);
+      border: 1px solid rgba(210, 153, 34, 0.4);
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: #ffffff;
+    }
+
+    .subtitle {
+      font-size: 1.05rem;
+      color: #8b949e;
+      margin-bottom: 1.5rem;
+    }
+
+    p {
+      margin-bottom: 1rem;
+      color: #c9d1d9;
+    }
+
+    ul {
+      margin: 0.75rem 0 1.75rem 1.25rem;
+      color: #c9d1d9;
+    }
+
+    ul li {
+      margin-bottom: 0.4rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background-color: #238636;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 0.75rem 1.25rem;
+      border-radius: 8px;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn:hover {
+      background-color: #2ea043;
+    }
+
+    .widget-box {
+      background-color: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 12px;
+      padding: 0.75rem;
+      overflow: hidden;
+    }
+
+    .widget-box iframe {
+      width: 100%;
+      height: 500px;
+      border: none;
+      border-radius: 8px;
+    }
+
+    footer {
+      margin-top: 2.5rem;
+      font-size: 0.85rem;
+      color: #8b949e;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <section class="card">
+      <span class="badge">Work in Progress</span>
+      <h1>9Scoot</h1>
+      <p class="subtitle">
+        Open Source Debug Application for Ninebot X3 Scooters, featuring guides, tutorials, and many settings.
+      </p>
+
+      <p>
+        9Scoot is currently under active development. Features, settings, and documentation are being added and improved regularly, so expect a few rough edges along the way.
+      </p>
+
+      <ul>
+        <li>Diagnostic and debugging tools for Ninebot X3 scooters</li>
+        <li>Step-by-step guides and tutorials</li>
+        <li>Configurable settings and parameters</li>
+        <li>Fully open source — contributions and feedback are welcome</li>
+      </ul>
+
+      <a class="btn" href="https://github.com/Rexzy67/9Scoot" target="_blank" rel="noopener noreferrer">
+        View Repository on GitHub &rarr;
+      </a>
+    </section>
+
+    <aside class="widget-box">
+      <iframe
+        src="https://discord.com/widget?id=1583190842401886362&theme=dark"
+        width="350"
+        height="500"
+        allowtransparency="true"
+        frameborder="0"
+        sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts"
+        title="9Scoot Discord Server"
+      ></iframe>
+    </aside>
+  </main>
+
+  <footer>
+    &copy; 9Scoot &middot; Use responsibly and check local laws before modifying your scooter.
+  </footer>
+</body>
+</html>
