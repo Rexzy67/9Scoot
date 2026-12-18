@@ -1,0 +1,76 @@
+name: Deploy web app to GitHub Pages
+
+# How this works:
+#  - On every push to main (or any branch listed below), the test job
+#    regenerates crypto test vectors from the Python reference and asserts
+#    that the JavaScript port matches them byte-for-byte. If anything is
+#    wrong, the deploy is blocked.
+#  - The deploy job then publishes the web/ directory to GitHub Pages.
+#
+# One-time setup (do this once before the first push):
+#  - Repo → Settings → Pages → Build and deployment → Source:
+#    select "GitHub Actions" (NOT "Deploy from a branch").
+#  - That's it. Every push to main after that auto-deploys.
+#
+# Testing on a different branch:
+#  - Either merge the branch to main, OR change the `branches:` line
+#    below to list the branch(es) you want to deploy from. Multiple
+#    deploys will overwrite the same site, so for solo testing it's
+#    simplest to just watch the branch you're iterating on.
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Python deps for crypto test vectors
+        run: pip install pycryptodome
+
+      - name: Regenerate crypto test vectors from Python reference
+        run: python web/test/generate_vectors.py
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Assert JS crypto matches Python byte-for-byte
+        run: node web/test/crypto.test.mjs
+
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/configure-pages@v5
+
+      - name: Upload web/ as Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: web
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
