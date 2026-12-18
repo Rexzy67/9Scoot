@@ -21,12 +21,21 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-        with:
-          ref: main
-          fetch-depth: 1
-          persist-credentials: false
+      - name: Download repository source
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPOSITORY: ${{ github.repository }}
+          GH_SHA: ${{ github.sha }}
+        run: |
+          mkdir -p source
+          curl -fL \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/$GH_REPOSITORY/zipball/$GH_SHA" \
+            -o source.zip
+          unzip -q source.zip -d source
+          SOURCE_DIR=$(find source -mindepth 1 -maxdepth 1 -type d | head -n 1)
+          cp -a "$SOURCE_DIR"/. .
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -57,12 +66,21 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
 
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-        with:
-          ref: main
-          fetch-depth: 1
-          persist-credentials: false
+      - name: Download repository source
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPOSITORY: ${{ github.repository }}
+          GH_SHA: ${{ github.sha }}
+        run: |
+          mkdir -p source
+          curl -fL \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/$GH_REPOSITORY/zipball/$GH_SHA" \
+            -o source.zip
+          unzip -q source.zip -d source
+          SOURCE_DIR=$(find source -mindepth 1 -maxdepth 1 -type d | head -n 1)
+          cp -a "$SOURCE_DIR"/. .
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
