@@ -40,7 +40,7 @@ from nb_protocol import (  # noqa: E402
     set_boards,
 )
 
-log = logging.getLogger("9scoot")
+log = logging.getLogger("nbdt")
 
 # Name substrings used by the library's own scan (segway_ble_client.do_scan).
 _NAME_PATTERNS = ("S1D", "NINEBOT", "SEGWAY", "NB-")

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <title>NBDT — Ninebot Diagnostic Tool</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>NBDT <span class="sub">Ninebot Diagnostic Tool</span></h1>
+    <p class="hint">
+      Phase&nbsp;1 test interface — runs entirely in your browser via Web Bluetooth.
+      No server. Discovery → Connect → Authenticate → Information. Make sure the
+      scooter is powered on; you may be asked to press its power button during
+      authentication.
+    </p>
+  </header>
+
+  <div id="compat-banner" class="banner" hidden></div>
+  <div id="prompt-banner" class="banner prompt" hidden></div>
+
+  <main>
+    <section>
+      <h2>1. Connect</h2>
+      <p class="hint">Web Bluetooth can't list nearby devices — tap Connect and pick your scooter from the browser's picker.</p>
+      <div class="row">
+        <label>
+          Protocol
+          <select id="protocol">
+            <option value="gen2" selected>gen2 (E125S and older)</option>
+            <option value="gen3">gen3 (newer)</option>
+          </select>
+        </label>
+      </div>
+      <div class="row buttons">
+        <button id="btn-connect" class="primary">Connect scooter</button>
+        <button id="btn-connect-any" class="ghost" title="Show all Bluetooth devices (troubleshooting)">Any device…</button>
+        <button id="btn-disconnect" disabled>Disconnect</button>
+      </div>
+      <details>
+        <summary>Advanced</summary>
+        <label>
+          Write fragment size (bytes)
+          <input id="fragment-size" type="number" min="20" max="512" value="20" />
+        </label>
+        <p class="hint">If authentication times out on SET_PWD/AUTH (frames over one Bluetooth packet), raise this toward your negotiated MTU (e.g. 180).</p>
+      </details>
+    </section>
+
+    <section>
+      <h2>2. Authenticate</h2>
+      <button id="btn-auth" disabled>Authenticate</button>
+    </section>
+
+    <section>
+      <h2>3. Information</h2>
+      <button id="btn-info" disabled>Retrieve scooter information</button>
+      <div id="info-area" class="muted">No information retrieved yet.</div>
+    </section>
+
+    <section>
+      <h2>Status</h2>
+      <div id="connection-status">Connection: disconnected</div>
+      <div id="auth-status">Authentication: not authenticated</div>
+      <div id="error-area" class="error" hidden></div>
+    </section>
+
+    <section>
+      <h2>Event log</h2>
+      <pre id="log-area"></pre>
+    </section>
+  </main>
+
+  <footer>
+    <span class="muted">NBDT · Web Bluetooth build · crypto verified against the Python reference</span>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

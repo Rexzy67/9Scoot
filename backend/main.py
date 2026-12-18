@@ -175,10 +175,10 @@ async def lifespan(_app: FastAPI):
     manager.attach_loop(asyncio.get_running_loop())
     handler = WsLogHandler()
     logging.getLogger("segway").addHandler(handler)  # library handshake logs
-    logging.getLogger("9scoot").addHandler(handler)
+    logging.getLogger("nbdt").addHandler(handler)
     yield
     logging.getLogger("segway").removeHandler(handler)
-    logging.getLogger("9scoot").removeHandler(handler)
+    logging.getLogger("nbdt").removeHandler(handler)
 
 
 app.router.lifespan_context = lifespan
